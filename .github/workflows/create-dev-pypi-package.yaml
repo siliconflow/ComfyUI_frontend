@@ -1,12 +1,19 @@
 name: Create Dev PyPI Package
 
 on:
+  push:
+    branches:
+      - dev
   workflow_dispatch:
     inputs:
       devVersion:
-        description: 'Dev version'
+        description: 'Dev version (number, used only for manual runs)'
         required: true
         type: number
+      packageName:
+        description: 'Override Python distribution name (optional)'
+        required: false
+        type: string
 
 jobs:
   build:
@@ -73,6 +80,14 @@ jobs:
           python-version: '3.x'
       - name: Install build dependencies
         run: python -m pip install build
+      - name: Compute dev suffix (manual)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        id: dev_suffix_dispatch
+        run: echo "suffix=${{ inputs.devVersion }}" >> $GITHUB_OUTPUT
+      - name: Compute dev suffix (push)
+        if: ${{ github.event_name != 'workflow_dispatch' }}
+        id: dev_suffix_push
+        run: echo "suffix=${{ github.run_number }}" >> $GITHUB_OUTPUT
       - name: Setup pypi package
         run: |
           mkdir -p comfyui_frontend_package/comfyui_frontend_package/static/
@@ -81,9 +96,10 @@ jobs:
         run: python -m build
         working-directory: comfyui_frontend_package
         env:
-          COMFYUI_FRONTEND_VERSION: ${{ format('{0}.dev{1}', needs.build.outputs.version, inputs.devVersion) }}
+          COMFYUI_FRONTEND_VERSION: ${{ format('{0}.dev{1}', needs.build.outputs.version, steps.dev_suffix_dispatch.outputs.suffix || steps.dev_suffix_push.outputs.suffix) }}
+          COMFYUI_FRONTEND_PACKAGE_NAME: ${{ inputs.packageName || vars.PYPI_PACKAGE_NAME || 'bizyair_comfyui_frontend_package' }}
       - name: Publish pypi package
         uses: pypa/gh-action-pypi-publish@76f52bc884231f62b9a034ebfe128415bbaabdfc
         with:
-          password: ${{ secrets.PYPI_TOKEN }}
+          password: ${{ secrets.PYPI_KEY }}
           packages-dir: comfyui_frontend_package/dist

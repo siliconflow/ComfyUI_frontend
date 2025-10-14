@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       devVersion:
-        description: 'Dev version (number, used only for manual runs)'
+        description: 'Dev version'
         required: true
         type: number
       packageName:

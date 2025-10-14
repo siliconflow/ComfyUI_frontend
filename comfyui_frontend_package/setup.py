@@ -2,7 +2,7 @@ import os
 from setuptools import setup, find_packages
 
 setup(
-    name=os.getenv("COMFYUI_FRONTEND_PACKAGE_NAME") or "bizyair_comfyui_frontend_package",
+    name="bizyair_comfyui_frontend_package",
     version=os.getenv("COMFYUI_FRONTEND_VERSION") or "0.1.0",
     packages=find_packages(),
     include_package_data=True,

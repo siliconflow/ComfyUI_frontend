@@ -42,6 +42,13 @@ const showContextMenu = (event: MouseEvent) => {
 }
 
 onMounted(() => {
+  /* eslint-disable no-console */
+  console.log('--------------------------------')
+  console.log('--------------------------------')
+  console.log('--------------------------------')
+  console.log('--------------------------------')
+  console.log('--------------------------------')
+  /* eslint-enable no-console */
   // @ts-expect-error fixme ts strict error
   window['__COMFYUI_FRONTEND_VERSION__'] = config.app_version
 

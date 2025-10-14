@@ -1,6 +1,11 @@
 from importlib.metadata import version, PackageNotFoundError
 
 try:
-    __version__ = version("bizyair_comfyui_frontend_package")
+    # Try the current package name first
+    __version__ = version(__name__.split('.')[0])
 except PackageNotFoundError:
-    __version__ = "unknown"
+    # Fallback to hardcoded name for backward compatibility
+    try:
+        __version__ = version("bizyair_comfyui_frontend_package")
+    except PackageNotFoundError:
+        __version__ = "unknown"

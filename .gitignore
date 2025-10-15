@@ -64,6 +64,12 @@ dist.zip
 
 /temp/
 
+# Python package build artifacts
+/comfyui_frontend_package/bizyair_comfyui_frontend_package/
+/comfyui_frontend_package/*.egg-info/
+/comfyui_frontend_package/build/
+/comfyui_frontend_package/dist/
+
 # Generated JSON Schemas
 /schemas/
 
